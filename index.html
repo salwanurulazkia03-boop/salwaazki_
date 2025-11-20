@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Keren</title>
+    <!-- Kode tersebut berfungsi untuk membuat tampilan web bergaya modern dan responsif menggunakan Tailwind CSS, font Inter, serta efek tombol dan layout yang rapi di tengah layar. -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+	<link href="style.css" rel="stylesheet">    
+    <style>
+        /* Menggunakan font Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Efek klik tombol yang lebih baik */
+        .btn-calc {
+            transition: all 0.1s ease-in-out;
+        }
+        .btn-calc:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-sm bg-gray-800 rounded-2xl shadow-2xl p-6 space-y-4">
+        
+        <!-- Kode ini digunakan untuk menampilkan gambar sebagai tampilan atau status kalkulator dengan lebar penuh, sudut membulat, bayangan halus, dan efek transisi agar tampil lebih menarik dan dinamis.
+ -->
+        <div>
+            <img id="statusImage" 
+                 src="https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator" 
+                 alt="Status Kalkulator"
+                 class="w-full rounded-lg transition-all duration-300 ease-in-out shadow-inner">
+        </div>
+
+        <!-- Kode ini digunakan untuk menampilkan kolom layar kalkulator yang menampilkan angka atau hasil perhitungan, dengan tampilan gelap, teks besar berwarna putih, dan gaya menyerupai layar digital.
+ -->
+        <div class="bg-gray-900 rounded-lg p-4 shadow-inner">
+            <input type="text" id="display" 
+                   class="w-full bg-transparent text-right text-5xl font-mono text-white border-0 outline-none p-2" 
+                   readonly 
+                   placeholder="0">
+        </div>
+
+        <!-- Kode ini digunakan untuk membuat tata letak tombol kalkulator dalam bentuk grid dengan empat kolom dan jarak antar tombol yang seragam.
+ -->
+        <div class="grid grid-cols-4 gap-3">
+            <!-- Kode ini digunakan untuk membuat deretan tombol kalkulator seperti **C**, **DEL**, **%**, dan **/** dengan ukuran besar, warna berbeda sesuai fungsinya, serta efek hover dan klik agar tampilan lebih interaktif dan mudah digunakan.
+ -->
+            <button data-value="C" class="btn-calc text-2xl font-bold bg-red-600 hover:bg-red-500 rounded-lg p-5 shadow-md text-white">C</button>
+            <button data-value="DEL" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">DEL</button>
+            <button data-value="%" class="btn-calc text-2xl font-bold bg-gray-600 hover:bg-gray-500 rounded-lg p-5 shadow-md text-white">%</button>
+            <button data-value="/" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">/</button>
+
+            <!--  Kode ini digunakan untuk menampilkan tombol angka **7**, **8**, **9**, dan operator **× (kali)** pada kalkulator, dengan desain gelap, teks besar, serta efek hover dan klik agar terlihat menarik dan mudah ditekan.
+  -->
+            <button data-value="7" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">7</button>
+            <button data-value="8" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">8</button>
+            <button data-value="9" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">9</button>
+            <button data-value="*" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">*</button>
+
+            <!-- Kode ini digunakan untuk membuat tombol angka **4**, **5**, **6**, dan operator **− (minus)** pada kalkulator, dengan tampilan gelap, teks besar, serta efek hover dan klik untuk memberikan tampilan yang interaktif dan mudah digunakan.
+  -->
+            <button data-value="4" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">4</button>
+            <button data-value="5" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">5</button>
+            <button data-value="6" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">6</button>
+            <button data-value="-" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">-</button>
+
+            <!-- Kode ini digunakan untuk menampilkan tombol angka **1**, **2**, **3**, dan operator **+ (tambah)** pada kalkulator, dengan desain gelap, teks besar, serta efek hover dan klik agar tampilan lebih menarik dan responsif saat digunakan.
+  -->
+            <button data-value="1" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">1</button>
+            <button data-value="2" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">2</button>
+            <button data-value="3" class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">3</button>
+            <button data-value="+" class="btn-calc text-2xl font-bold bg-blue-600 hover:bg-blue-500 rounded-lg p-5 shadow-md text-white">+</button>
+
+            <!-- Kode ini digunakan untuk menampilkan tombol **0**, **titik (.)**, dan **= (sama dengan)** pada kalkulator, dengan tombol 0 berukuran dua kolom, serta menghubungkan file **myScript.js** yang berisi logika atau fungsi perhitungan kalkulator.
+  -->
+            <button data-value="0" class="btn-calc col-span-2 text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">0</button>
+            <button data-value="." class="btn-calc text-2xl font-bold bg-gray-700 hover:bg-gray-600 rounded-lg p-5 shadow-md text-white">.</button>
+            <button data-value="=" class="btn-calc text-2xl font-bold bg-green-600 hover:bg-green-500 rounded-lg p-5 shadow-md text-white">=</button>
+        </div>
+
+    </div>
+	<script src="myScript.js"></script>
+
+    <script>
+        //  Kode ini digunakan untuk menjalankan fungsi JavaScript setelah seluruh elemen halaman web selesai dimuat, sehingga script tidak dijalankan sebelum struktur HTML siap digunakan.
+ 
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            //  JKode ini digunakan untuk mengambil elemen-elemen HTML, yaitu layar kalkulator (`display`), gambar status (`statusImage`), dan semua tombol kalkulator (`buttons`), agar bisa diatur dan digunakan melalui JavaScript.
+ 
+            const display = document.getElementById('display');
+            const statusImage = document.getElementById('statusImage');
+            const buttons = document.querySelectorAll('.btn-calc');
+
+            //  Kode ini digunakan untuk mendefinisikan tiga **URL gambar** berbeda yang akan ditampilkan pada kalkulator, yaitu gambar **normal**, **sukses**, dan **error**, sesuai dengan kondisi atau hasil perhitungan yang terjadi.
+ 
+            const imgNormal = 'https://placehold.co/400x100/374151/E5E7EB?text=Kalkulator';
+            const imgSuccess = 'https://placehold.co/400x100/16A34A/FFFFFF?text=Sukses!';
+            const imgError = 'https://placehold.co/400x100/DC2626/FFFFFF?text=Error!';
+
+            /**
+             Kode ini digunakan untuk membuat fungsi pengganti gambar status kalkulator yang akan menampilkan gambar berbeda sesuai kondisi — jika `state` bernilai success maka gambar berubah menjadi “Sukses,” jika error maka berubah menjadi “Error,” sedangkan bagian `else` (yang belum ditutup) berfungsi untuk menampilkan gambar normal saat tidak ada kondisi khusus.
+             */
+            function changeImage(state) {
+                if (state === 'success') {
+                    statusImage.src = imgSuccess;
+                    statusImage.alt = "Perhitungan Sukses";
+                } else if (state === 'error') {
+                    statusImage.src = imgError;
+                    statusImage.alt = "Error Perhitungan";
+                } else {
+                    //  Kode ini digunakan untuk **mengembalikan gambar status kalkulator ke keadaan normal**, yaitu dengan menampilkan gambar default (`imgNormal`) dan teks alternatif “Status Kalkulator.”
+ 
+                    statusImage.src = imgNormal;
+                    statusImage.alt = "Status Kalkulator";
+                }
+            }
+
+            /**
+              Kode ini digunakan untuk **menghapus semua angka atau hasil pada layar kalkulator** dan **mengembalikan gambar status ke kondisi normal** dengan memanggil fungsi `changeImage('normal')`. 
+             */
+            function clearDisplay() {
+                display.value = '';
+                changeImage('normal'); // Memanggil function untuk merubah gambar
+            }
+
+            /**
+              Kode ini digunakan untuk **menghapus satu karakter terakhir** dari angka atau operasi yang sedang ditampilkan di layar kalkulator. 
+             */
+            function deleteLastChar() {
+                display.value = display.value.slice(0, -1);
+            }
+
+            /**
+              Kode ini digunakan untuk **menambahkan nilai atau karakter baru** (seperti angka atau simbol operasi) ke akhir teks yang sedang ditampilkan di layar kalkulator. 
+             */
+            function appendToDisplay(value) {
+                display.value += value;
+            }
+
+            /**
+              Kode ini digunakan untuk **memulai proses perhitungan hasil** dari ekspresi yang ada di layar kalkulator ketika pengguna menekan tombol “=”. 
+             */
+            function calculateResult() {
+                //  Kode ini digunakan untuk **menangani kondisi ketika layar kalkulator kosong**, yaitu dengan menampilkan gambar **error** dan menuliskan teks **“Kosong!”** sebagai peringatan kepada pengguna bahwa tidak ada data untuk dihitung. 
+                if (display.value === '') {
+                    changeImage('error');
+                    display.value = 'Kosong!';
+                    //  Kode ini digunakan untuk **menghapus tampilan kalkulator secara otomatis setelah 1,5 detik** dengan memanggil fungsi `clearDisplay()`, lalu **menghentikan proses perhitungan** menggunakan `return` agar kode di bawahnya tidak dijalankan. 
+                    setTimeout(clearDisplay, 1500);
+                    return;
+                }
+
+                try {
+                    // Benar, kode tersebut berfungsi untuk **menghapus isi layar kalkulator secara otomatis setelah 1,5 detik** menggunakan `setTimeout(clearDisplay, 1500)` dan **menghentikan eksekusi fungsi selanjutnya** dengan `return`, sehingga proses perhitungan tidak dilanjutkan jika layar kosong atau terjadi error. 
+                    let result = eval(display.value
+                        .replace(/%/g, '/100') //  Jelaskan Kodingan ini apa 
+                    ); 
+                    
+                    // Kode ini digunakan untuk **mengecek apakah hasil perhitungan merupakan angka yang valid (bukan tak hingga atau error)**; jika ya, maka hasil tersebut akan **ditampilkan di layar kalkulator** dan **gambar status diubah menjadi “sukses.”** 
+                    if (isFinite(result)) {
+                        display.value = result;
+                        changeImage('success'); // Kode ini digunakan untuk **menangkap dan menangani kesalahan selama proses perhitungan**, dengan cara menampilkan pesan error di konsol, menulis teks **“Error”** pada layar kalkulator, serta **mengubah gambar status menjadi error** agar pengguna tahu terjadi kesalahan.
+                    } else {
+                        throw new Error("Hasil tidak valid");
+                    }
+
+                } catch (error) {
+                    console.error("Error kalkulasi:", error);
+                    display.value = 'Error';
+                    changeImage('error'); // Kode ini digunakan untuk **menghapus tampilan kalkulator secara otomatis setelah 1,5 detik** ketika terjadi error, dengan memanggil fungsi `clearDisplay()` agar layar dan status kalkulator kembali ke kondisi normal.
+                    setTimeout(clearDisplay, 1500);
+                }
+            }
+
+
+            // Kode ini digunakan untuk **menambahkan event klik pada setiap tombol kalkulator**, sehingga ketika tombol ditekan, program akan **mengambil nilai tombol tersebut** dari atribut `data-value` untuk diproses lebih lanjut. 
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const value = button.getAttribute('data-value');
+
+                    //  Kode ini digunakan untuk **memulai blok percabangan `switch`** yang akan menjalankan perintah berbeda berdasarkan nilai tombol yang ditekan, dan bagian `case 'C':` menandakan **aksi khusus saat tombol “C” (clear)** ditekan. 
+                    switch(value) {
+                        case 'C':
+                            //  Kode ini digunakan untuk menghapus seluruh isi layar kalkulator ketika tombol “C” ditekan. 
+                            clearDisplay();
+                            break;
+                        case 'DEL':
+                            //  Kode ini digunakan untuk menghapus satu karakter terakhir pada layar kalkulator ketika tombol “DEL” ditekan. 
+                            deleteLastChar();
+                            break;
+                        case '=':
+                            //  Kode ini digunakan untuk menghitung hasil dari operasi matematika yang ada di layar ketika tombol “=” ditekan. 
+                            calculateResult();
+                            break;
+                        default:
+                            //  Kode ini digunakan untuk menghapus layar terlebih dahulu jika sebelumnya ada hasil sukses atau error, lalu menambahkan angka atau simbol baru yang ditekan pengguna ke layar kalkulator. 
+                            if (statusImage.src === imgSuccess || statusImage.src === imgError) {
+                                clearDisplay();
+                            }
+                            appendToDisplay(value);
+                            break;
+                    }
+                });
+            });
+
+            //  Kode ini memungkinkan pengguna mengoperasikan kalkulator lewat keyboard, seperti memasukkan angka dan simbol, menghitung dengan **Enter**, menghapus karakter dengan **Backspace**, serta membersihkan layar dengan **Escape** atau **C**. 
+            document.addEventListener('keydown', (e) => {
+                const key = e.key;
+
+                if (key >= '0' && key <= '9' || key === '.' || key === '+' || key === '-' || key === '*' || key === '/' || key === '%') {
+                    if (statusImage.src === imgSuccess || statusImage.src === imgError) {
+                        clearDisplay();
+                    }
+                    appendToDisplay(key);
+                    e.preventDefault();
+                } else if (key === 'Enter' || key === '=') {
+                    calculateResult();
+                    e.preventDefault();
+                } else if (key === 'Backspace') {
+                    deleteLastChar();
+                    e.preventDefault();
+                } else if (key === 'Escape' || key.toLowerCase() === 'c') {
+                    clearDisplay();
+                    e.preventDefault();
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
